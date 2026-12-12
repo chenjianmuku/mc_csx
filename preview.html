@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>金币小冒险 试玩</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#102a42}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,460px);height:100dvh;max-height:900px;touch-action:none;box-shadow:0 0 80px #0005}</style></head><body><canvas aria-label="金币小冒险，点击底部圆点或按空格上升"></canvas><script src="src/game.js"></script><script>
+const canvas=document.querySelector('canvas'),bounds=canvas.getBoundingClientRect();
+const game=new CoinGame(canvas,{width:bounds.width,height:bounds.height,pixelRatio:devicePixelRatio,readBest:()=>Number(localStorage.getItem('coin-adventure-best'))||0,saveBest:value=>localStorage.setItem('coin-adventure-best',value)});
+canvas.addEventListener('pointerdown',event=>{event.preventDefault();const r=canvas.getBoundingClientRect();game.pointer(event.clientX-r.left,event.clientY-r.top)});
+window.addEventListener('keydown',event=>{if(event.code==='Space'&&!event.repeat){event.preventDefault();game.flap()}if(event.code==='Escape')game.pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)game.pause();game.resetClock()});
+window.addEventListener('resize',()=>{game.pause();const r=canvas.getBoundingClientRect();game.resize(r.width,r.height,devicePixelRatio)});
+function frame(time){game.frame(time);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></body></html>

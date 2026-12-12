@@ -1,0 +1,9 @@
+{
+  "description":"金币小冒险",
+  "projectname":"coin-adventure",
+  "appid":"touristappid",
+  "compileType":"game",
+  "miniprogramRoot":"./",
+  "setting":{"es6":true,"minified":true,"urlCheck":true},
+  "packOptions":{"ignore":[{"type":"file","value":"preview.html"},{"type":"folder","value":"tests"},{"type":"file","value":"README.md"},{"type":"file","value":"微信金币游戏演示与评估方案.html"}],"include":[]}
+}

@@ -1,0 +1,3 @@
+﻿tests/edge-profile/
+tests/*.png
+project.private.config.json

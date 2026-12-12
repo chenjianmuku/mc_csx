@@ -1,0 +1,86 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>微信金币游戏演示与评估方案</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#172133;font-family:"Microsoft YaHei",sans-serif;line-height:1.8}main{max-width:980px;margin:32px auto;background:white;padding:50px 64px}h1{font-size:32px;line-height:1.4;margin:8px 0 20px;color:#000}h2{font-size:23px;margin:36px 0 12px;color:#000}h3{font-size:17px;margin:20px 0 8px;color:#000}p{margin:10px 0}.meta{color:#59667b;font-size:14px}.lead{font-size:19px}table{border-collapse:collapse;width:100%;margin:16px 0 24px;font-size:14px}th,td{border:1px solid #d9d9d9;padding:12px;text-align:left;vertical-align:middle}th{background:#e9f0fa;color:#000}tbody tr:nth-child(even){background:#f8fafc}svg{max-width:100%;height:auto;display:block;margin:auto}.caption{font-size:14px;color:#59667b;text-align:center}li{margin:5px 0}.score{letter-spacing:2px;white-space:nowrap}.feedback{min-height:60px;border-bottom:1px solid #d9d9d9}footer{margin-top:32px;color:#59667b;font-size:13px}@media(max-width:650px){main{padding:24px;margin:0}h1{font-size:26px}table{font-size:12px}th,td{padding:7px}}@media print{body{background:white}main{max-width:none;margin:0;padding:0}h2,h3{break-after:avoid}tr,svg{break-inside:avoid}a{color:inherit}@page{size:A4;margin:18mm}}
+</style></head><body><main>
+<p class="meta">概念演示方案 · 版本 1.1 · 2026年10月7日</p>
+<h1>微信金币游戏演示与评估方案</h1>
+<p class="lead">玩家点击手机屏幕上的虚拟小圆点，控制角色高度，穿过上下两根棍子之间的空隙，吃到空隙里的金币。停止点击时角色会下落，碰到棍子会减血。</p>
+<p>暂定游戏名为“金币小冒险”。本文件用于说明玩法、展示界面和组织试玩评估，适合没有游戏开发经验的读者，也可供设计与开发人员讨论首版范围。建议先制作一个能完整玩完的单关演示，再根据试玩结果决定是否扩展。</p>
+<p><strong>评审需要回答：</strong>玩法是否一看就懂？操作是否舒服？连续点击控制高度是否有趣？是否值得进入正式开发？文中数值均为建议初值，评估目标尚未经过实际试玩验证。</p>
+<h2>1 游戏体验</h2>
+<p>画面采用竖屏。上下两根棍子组成一组障碍，上面的棍子从顶部向下伸，下面的棍子从底部向上伸，两者之间留出通道，金币放在通道中。玩家把角色高度控制在通道内，穿过棍子并吃到金币。</p>
+<p>演示版建议角色保持在画面左侧，棍子和金币从右向左移动，形成持续前进的感觉。屏幕下方设置独立的圆形点击按钮；每点一次，角色获得一次向上的推动，随后继续受重力下落。连续点击可以维持或提高高度。此操作细节为演示版建议，后续可调整为按住悬停。</p>
+<p><strong>核心循环：</strong>观察下一组棍子的空隙 → 点击控制高度 → 穿过空隙并收集金币 → 查看生命与分数 → 迎接下一组障碍。</p>
+<p>文档面向不同背景的读者。试玩版建议提供较宽空隙的练习模式、清晰图标和音效开关。虚拟小圆点视觉上简洁，实际触控区域适当扩大，避免按钮太小导致点不中。</p>
+<h2>2 玩法规则</h2>
+<table><thead><tr><th style="width:22%">项目</th><th>演示版建议</th><th style="width:26%">玩家看到的结果</th></tr></thead><tbody>
+<tr><td>点击操作</td><td>点击底部虚拟小圆点，每次给予角色一次固定向上推动；持续按住默认不重复触发</td><td>点击时向上，不点击时下落</td></tr>
+<tr><td>前进方式</td><td>角色横向位置固定，障碍与金币同步向左移动</td><td>玩家只需要控制高度</td></tr>
+<tr><td>障碍物</td><td>每组为上下一对棍子，中间留出可通过的空隙</td><td>角色需从两根棍子之间通过</td></tr>
+<tr><td>金币</td><td>每组通道中放1枚金币，每枚10分，与棍子保持同速</td><td>角色碰到金币后金币消失，分数增加</td></tr>
+<tr><td>生命</td><td>初始3点生命，接触任意棍子扣1点</td><td>生命减少并显示受伤提示</td></tr>
+<tr><td>碰撞保护</td><td>受伤后1秒内不重复扣血，保护期间允许穿过棍子避免卡住</td><td>一次持续接触不会连续扣完生命</td></tr>
+<tr><td>屏幕边缘</td><td>建议顶部限制上升；落到底部扣1点生命并回到安全高度，保护时间同样生效</td><td>角色不会离开画面；边缘规则须在提示中说明</td></tr>
+<tr><td>结束条件</td><td>演示挑战每局60秒，或生命耗尽提前结束；练习模式不计时</td><td>结算显示分数、金币数和通过组数</td></tr>
+<tr><td>暂停与重玩</td><td>暂停冻结下落、棍子移动和计时；恢复前倒数3秒</td><td>暂停后可从容继续，结束可一键重玩</td></tr>
+</tbody></table>
+<p><strong>公平性要求：</strong>空隙必须大于角色直径并留有操作余量；金币与棍子不能重叠；相邻通道的高度变化必须可以通过正常点击到达；受伤判断与可见形状一致。演示初期使用固定速度和较宽通道，先验证操作手感。</p>
+<p><strong>参数调整顺序：</strong>先调整下落与上升力度，再调整棍子移动速度、组间距离和空隙宽度。每次只改变少量参数，记录玩家能否通过，避免同时改变所有难度条件。</p>
+<h2>3 界面示意</h2>
+<p>首页只需突出“开始游戏”和“玩法说明”。游戏中固定显示分数、剩余时间、生命和暂停按钮。结算页显示本局分数、收集数量和“再玩一次”。以下为概念布局示意，不代表已经完成的游戏画面。</p>
+<svg viewBox="0 0 760 640" role="img" aria-labelledby="st sd" xmlns="http://www.w3.org/2000/svg"><title id="st">上下棍子与点击控制示意</title><desc id="sd">左侧竖屏游戏，上下两根棍子之间有金币，角色位于左侧，底部圆形按钮用于向上推动角色。右侧说明点击上升、不点击下落与碰撞扣血。</desc>
+<rect x="24" y="16" width="330" height="605" rx="28" fill="#f5f8fc" stroke="#c3ccda" stroke-width="2"/>
+<g font-family="Microsoft YaHei,sans-serif" fill="#172133"><text x="48" y="54" font-size="18">分数 30</text><text x="194" y="54" font-size="18">剩余 42 秒</text><text x="48" y="87" font-size="17">生命 ● ● ●</text><text x="273" y="87" font-size="16">暂停</text></g>
+<rect x="43" y="108" width="292" height="390" rx="10" fill="#edf6ff" stroke="#d9d9d9"/>
+<rect x="230" y="108" width="34" height="142" fill="#455266"/><rect x="230" y="352" width="34" height="146" fill="#455266"/>
+<circle cx="247" cy="301" r="13" fill="#f5c542" stroke="#9b7300" stroke-width="2"/><text x="241" y="307" font-size="17" fill="#735500">¥</text>
+<circle cx="112" cy="301" r="16" fill="#397cd3"/><circle cx="107" cy="298" r="3" fill="white"/><circle cx="118" cy="298" r="3" fill="white"/>
+<path d="M113 278 L113 226 M107 234 L113 226 L119 234" stroke="#397cd3" stroke-width="3" fill="none"/><path d="M113 324 L113 382 M107 374 L113 382 L119 374" stroke="#7893ad" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+<text x="57" y="213" font-size="14" fill="#172133">点击上升</text><text x="57" y="410" font-size="14" fill="#172133">不点击下落</text>
+<path d="M291 431 L244 431 M252 425 L244 431 L252 437" stroke="#455266" stroke-width="2" fill="none"/>
+<circle cx="188" cy="550" r="29" fill="#397cd3"/><circle cx="188" cy="550" r="7" fill="white"/><text x="106" y="603" font-size="17" fill="#172133">点击小圆点控制高度</text>
+<g font-size="18" fill="#172133" font-family="Microsoft YaHei,sans-serif"><text x="400" y="69" font-weight="bold">画面与操作</text><text x="400" y="116">上下两根棍子组成一组障碍</text><text x="400" y="157">金币位于两根棍子的空隙中</text><text x="400" y="198">棍子与金币一起向左移动</text><text x="400" y="270" font-weight="bold">点击节奏决定高度</text><text x="400" y="312">点一下：角色向上推动一次</text><text x="400" y="353">不点击：角色受重力下落</text><text x="400" y="394">穿过空隙：可以吃到金币</text><text x="400" y="435">碰到棍子：减血并短暂保护</text><text x="400" y="516">底部圆点是独立操作按钮</text><text x="400" y="556">图中箭头只用于说明玩法</text></g></svg>
+<p class="caption">界面概念示意 · 上下棍子夹着金币，底部小圆点控制角色高度</p>
+<h2>4 三分钟演示流程</h2>
+<table><thead><tr><th style="width:18%">时间</th><th>演示内容</th><th style="width:30%">需要观察</th></tr></thead><tbody>
+<tr><td>0:00–0:20</td><td>说明一句话玩法，展示首页与操作提示</td><td>观众能否复述目标</td></tr>
+<tr><td>0:20–0:50</td><td>展示不点击时下落、点击时上升，再收集一枚金币</td><td>操作是否容易理解</td></tr>
+<tr><td>0:50–1:20</td><td>连续穿过两组上下棍子，展示点击节奏与通道高度变化</td><td>能否理解高度控制与通道位置</td></tr>
+<tr><td>1:20–1:40</td><td>主动碰撞一次，展示扣生命和保护时间</td><td>受伤原因是否清楚</td></tr>
+<tr><td>1:40–2:40</td><td>完整试玩一局，展示暂停和结算</td><td>节奏是否舒适，是否想重玩</td></tr>
+<tr><td>2:40–3:00</td><td>展示首版范围，记录现场反馈</td><td>是否支持继续开发</td></tr>
+</tbody></table>
+<p><strong>讲解词参考：</strong>“金币在上下两根棍子之间。点击底部的小圆点，角色就向上跳一下；不点击就会下落。控制好高度，穿过空隙就能吃到金币。碰到棍子会减血，血量用完结束。我们要评估点击是否顺手，以及穿过空隙是否有趣。”</p>
+<h2>5 首版开发范围</h2>
+<p>首版目标是验证核心玩法，交付首页、玩法说明、单关游戏、练习模式、暂停、结算和重玩。美术可先使用清晰的基础图形，并提供音效开关。本机保存最高分即可，演示不依赖登录或网络。</p>
+<table><thead><tr><th style="width:24%">阶段</th><th>交付内容</th><th style="width:30%">完成条件</th></tr></thead><tbody>
+<tr><td>玩法原型</td><td>重力下落、点击上升、棍子滚动、金币收集、碰撞扣血与结算</td><td>能从开始完整运行到结算</td></tr>
+<tr><td>演示完善</td><td>首页、练习、暂停、提示、重玩及界面适配</td><td>首次试玩者能独立操作</td></tr>
+<tr><td>试玩修改</td><td>记录问题，调整点击力度、下落速度、棍子间距和空隙宽度</td><td>关键问题修复后再次试玩</td></tr>
+</tbody></table>
+<p>多关卡、角色皮肤、排行榜、好友对战、广告和付费可在核心玩法通过评估后再讨论。具体工期与预算需要根据人员、素材和上线要求另行估算，本方案不作为工期承诺。</p>
+<p><strong>实现讨论：</strong>用户提出的是微信小程序游戏，正式实现前需要确定采用微信小程序还是微信小游戏形态，并核对届时的平台能力与发布要求。这里先评审游戏体验，不对具体接口、审核规则或上线资格作结论。</p>
+<h2>6 试玩与评估</h2>
+<p>建议邀请8至12位游戏经验不同的试玩者进行首轮评估，每人先独立尝试，再听讲解。记录不会操作、误碰、看不清和愿意重玩的原因。这个人数用于早期发现问题，不能代表所有人或证明市场表现。</p>
+<table><thead><tr><th style="width:23%">评估项</th><th>观察或提问</th><th style="width:28%">建议通过目标</th></tr></thead><tbody>
+<tr><td>理解程度</td><td>不讲解时，能否说出目标与障碍物作用</td><td>至少80%在30秒内理解</td></tr>
+<tr><td>操作容易</td><td>能否点击控制高度并吃到第一枚金币</td><td>至少80%在15秒内做到</td></tr>
+<tr><td>碰撞公平</td><td>玩家是否理解自己为何受伤</td><td>不存在可重复的误判问题</td></tr>
+<tr><td>点击节奏</td><td>能否理解点击上升与停止点击下落，并主动调整高度</td><td>至少70%能在练习后独立通过一组棍子</td></tr>
+<tr><td>重玩意愿</td><td>结束后是否愿意自愿再玩一局</td><td>至少60%愿意</td></tr>
+<tr><td>运行稳定</td><td>在计划支持的手机上重复试玩</td><td>无崩溃、卡死、无法结算</td></tr>
+</tbody></table>
+<p>以上为建议门槛。结果需同时写明人数，例如“8/10人理解玩法”，并保留原话和问题记录。达到门槛支持继续迭代，不代表上线后一定成功。</p>
+<h3>评估表</h3>
+<p>评分说明：1分 很差，2分 较差，3分 一般，4分 较好，5分 很好。未体验的项目填写“不适用”。</p>
+<table><thead><tr><th>项目</th><th style="width:36%">请圈选</th></tr></thead><tbody><tr><td>规则容易理解</td><td class="score">1　2　3　4　5</td></tr><tr><td>点击按钮容易命中且反馈及时</td><td class="score">1　2　3　4　5</td></tr><tr><td>金币与障碍清楚可辨</td><td class="score">1　2　3　4　5</td></tr><tr><td>穿过棍子并吃金币有趣</td><td class="score">1　2　3　4　5</td></tr><tr><td>游戏节奏令人舒服</td><td class="score">1　2　3　4　5</td></tr></tbody></table>
+<p>愿意再玩一局：□ 愿意　□ 不确定　□ 不愿意</p>
+<p>最有趣的地方：</p><div class="feedback"></div><p>最困惑或最不舒服的地方：</p><div class="feedback"></div><p>最希望优先修改的一个问题：</p><div class="feedback"></div>
+<h2>7 评审决定</h2>
+<p>建议由评审人员选择“继续开发”“修改后复评”或“暂缓”。规则理解和操作体验通过后，再判断点击穿越是否有趣；若碰撞不公平或点击不舒服，应先修复，再评价重玩意愿。</p>
+<p>□ 继续开发　□ 修改后复评　□ 暂缓</p>
+<p>决定理由与下一步：</p><div class="feedback"></div>
+<p><strong>制作原型前需确定：</strong>点击一次向上推动是否符合预期，还是希望按住时悬停；小圆点是否为独立按钮；底部边缘处理方式；60秒挑战或无限模式；微信实现形态及支持设备范围。</p>
+<footer>本文件是概念演示与评估方案。界面为示意图，数值为可调整建议，不包含已经完成的可玩游戏。</footer>
+</main></body></html>
+
